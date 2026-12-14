@@ -11,6 +11,7 @@ import { useDarkMode } from "@/components/providers/DarkModeProvider"
 import { Link } from "@/navigation"
 import { useTranslation, useNavigationTranslation } from "@/hooks/useTranslation"
 import { useRuntimeConfig } from "@/utils/runtime-config"
+import { hasCompany, getCompanyLogo, isRemoteUrl } from "@/utils/company"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,7 +26,10 @@ export function Navbar() {
   const { locale, changeLanguage } = useTranslation()
   const { t } = useNavigationTranslation()
   const { config } = useRuntimeConfig()
-  
+  const showCompany = hasCompany(config)
+  const lightLogo = getCompanyLogo(config, 'light')
+  const whiteLogo = getCompanyLogo(config, 'white')
+
   // Client-side locale detection for reliable display
   const [currentLocale] = React.useState<string>(locale)
 
@@ -90,18 +94,20 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16 lg:h-20 min-h-[64px] lg:min-h-[80px]">
           {/* Logo */}
           <div className="flex items-center space-x-4">
-            <div className="relative">
-              <Link 
-                href="/" 
+            <div className={cn("relative", !showCompany && "w-3 h-3")}>
+              {showCompany && (
+              <Link
+                href="/"
                 className="relative inline-block h-12 group"
                 aria-label="Berke Palaz Gayrimenkul Ana Sayfa"
               >
                 {/* Light mode logo - in normal flow to maintain width */}
                 <Image
-                  src="/images/logo.png"
+                  src={lightLogo}
                   alt="Berke Palaz Gayrimenkul"
                   width={180}
                   height={48}
+                  unoptimized={isRemoteUrl(lightLogo)}
                   className={cn(
                     "h-12 w-auto object-contain transition-opacity duration-500 ease-in-out",
                     resolvedTheme === "dark" ? "opacity-0" : "opacity-100"
@@ -110,10 +116,11 @@ export function Navbar() {
                 />
                 {/* Dark mode logo - absolutely positioned */}
                 <Image
-                  src="/images/logo-beyaz.png"
+                  src={whiteLogo}
                   alt="Berke Palaz Gayrimenkul"
                   width={180}
                   height={48}
+                  unoptimized={isRemoteUrl(whiteLogo)}
                   className={cn(
                     "absolute inset-0 h-12 w-auto object-contain transition-opacity duration-500 ease-in-out",
                     resolvedTheme === "dark" ? "opacity-100" : "opacity-0"
@@ -121,6 +128,7 @@ export function Navbar() {
                   priority
                 />
               </Link>
+              )}
               {/* Hidden Admin Icon - Bottom left corner of logo */}
               <Link
                 href="/admin"
@@ -131,7 +139,7 @@ export function Navbar() {
               </Link>
             </div>
             {/* Brand Text */}
-            <div className="flex flex-col border-l border-slate-300 dark:border-slate-600 pl-3 md:pl-4">
+            <div className={cn("flex flex-col", showCompany && "border-l border-slate-300 dark:border-slate-600 pl-3 md:pl-4")}>
               <span className="text-sm md:text-lg font-bold text-slate-800 dark:text-white leading-tight">
                 Berke Palaz
               </span>

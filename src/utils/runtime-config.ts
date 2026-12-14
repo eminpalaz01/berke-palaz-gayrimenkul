@@ -48,6 +48,10 @@ interface Office {
 // Runtime configuration types
 export interface RuntimeConfig {
   company: {
+    /** true when the site belongs to a company; hides company logo/office info when false */
+    enabled?: boolean;
+    logoUrl?: string;
+    logoWhiteUrl?: string;
     name: LocalizedContent;
     officeName?: LocalizedContent;
     description: LocalizedContent;

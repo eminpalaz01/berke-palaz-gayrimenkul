@@ -8,6 +8,7 @@ import { User } from "lucide-react"
 import { useRuntimeConfig } from "@/utils/runtime-config"
 import { useParams } from "next/navigation"
 import Image from "next/image"
+import { hasCompany, getCompanyLogo, isRemoteUrl } from "@/utils/company"
 
 export function ContactPage() {
   const { t } = useTranslation()
@@ -70,7 +71,7 @@ export function ContactPage() {
 
               <div className="flex flex-col gap-8 mt-6">
                 {/* Consultant Info */}
-                <div className="flex flex-col gap-4 border-b border-gray-200 dark:border-slate-700 pb-8">
+                <div className={hasCompany(config) ? "flex flex-col gap-4 border-b border-gray-200 dark:border-slate-700 pb-8" : "flex flex-col gap-4"}>
                   <h3 className="text-2xl font-bold text-gray-800 dark:text-white">
                     Danışman Bilgileri
                   </h3>
@@ -97,7 +98,8 @@ export function ContactPage() {
                   </div>
                 </div>
 
-                {/* Office Info */}
+                {/* Office Info (company only) */}
+                {hasCompany(config) && (
                 <div className="flex flex-col gap-4">
                   <h3 className="text-2xl font-bold text-gray-800 dark:text-white">
                     {t('contact.officeInfo')}
@@ -106,10 +108,11 @@ export function ContactPage() {
                     <div className="flex items-center justify-center shrink-0 w-12 h-12">
                       <div className="w-10 h-10 bg-blue-600 dark:bg-blue-700 rounded-lg flex items-center justify-center">
                         <Image
-                          src="/images/logo-beyaz.png"
+                          src={getCompanyLogo(config, 'white')}
                           alt="Logo"
                           width={24}
                           height={24}
+                          unoptimized={isRemoteUrl(getCompanyLogo(config, 'white'))}
                           className="w-6 h-6 object-contain"
                         />
                       </div>
@@ -137,6 +140,7 @@ export function ContactPage() {
                     </div>
                   </div>
                 </div>
+                )}
               </div>
             </motion.div>
 

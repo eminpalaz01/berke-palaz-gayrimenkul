@@ -5,6 +5,7 @@ import { Link } from "@/navigation"
 import { Phone, Mail, MapPin, Clock, Instagram, Facebook, Twitter, Linkedin, Home, Building, User, MessageCircle, FileText } from "lucide-react"
 import { useTranslation } from "@/hooks/useTranslation"
 import { useRuntimeConfig } from "@/utils/runtime-config"
+import { hasCompany, getCompanyLogo, isRemoteUrl } from "@/utils/company"
 import { CopyrightYear } from "@/components/ui/CopyrightYear"
 
 export function Footer() {
@@ -50,15 +51,18 @@ export function Footer() {
               <div className="mb-8">
                 <Link href="/" className="inline-block mb-6">
                   <div className="flex items-center space-x-3">
+                    {hasCompany(config) && (
                     <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
                       <Image
-                        src="/images/logo-beyaz.png"
+                        src={getCompanyLogo(config, 'white')}
                         alt="Logo"
                         width={28}
                         height={28}
+                        unoptimized={isRemoteUrl(getCompanyLogo(config, 'white'))}
                         className="w-7 h-7 object-contain"
                       />
                     </div>
+                    )}
                     <div className="flex flex-col">
                       <span className="font-bold text-2xl text-white">
                         Berke Palaz
@@ -107,7 +111,7 @@ export function Footer() {
                   </div>
                 )}
                 
-                {config?.company?.address?.[locale] && (
+                {hasCompany(config) && config?.company?.address?.[locale] && (
                   <div className="flex items-center space-x-4 group">
                     <div className="flex-shrink-0 w-10 h-10 bg-blue-600/20 rounded-lg flex items-center justify-center group-hover:bg-blue-600/30 transition-colors">
                       <MapPin className="h-5 w-5 text-blue-400" />

@@ -4,6 +4,7 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { useRuntimeConfig } from "@/utils/runtime-config"
 import { useParams } from "next/navigation"
+import { hasCompany, getCompanyLogo, isRemoteUrl } from "@/utils/company"
 
 export function HeroMobile() {
   const { config } = useRuntimeConfig()
@@ -55,7 +56,8 @@ export function HeroMobile() {
           {/* Logo and Name Section - Side by side layout */}
           <div className="flex items-start gap-6 mb-6">
             {/* Logo Section */}
-            <motion.div 
+            {hasCompany(config) && (
+            <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -64,8 +66,9 @@ export function HeroMobile() {
               <div className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-white/5 backdrop-blur-sm">
                 <div className="relative w-16 h-16">
                   <Image
-                    src="/images/logo-beyaz.png"
+                    src={getCompanyLogo(config, 'white')}
                     alt={config?.company?.officeName?.[locale] || "Coldwell Banker Eagle"}
+                    unoptimized={isRemoteUrl(getCompanyLogo(config, 'white'))}
                     fill
                     className="object-contain drop-shadow-2xl"
                     priority
@@ -78,6 +81,7 @@ export function HeroMobile() {
                 </div>
               </div>
             </motion.div>
+            )}
 
             {/* Name Section */}
             <motion.div

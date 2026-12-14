@@ -7,6 +7,7 @@ import { motion } from "framer-motion"
 import { useRuntimeConfig } from "@/utils/runtime-config"
 import { useParams } from "next/navigation"
 import Image from "next/image"
+import { hasCompany, getCompanyLogo, isRemoteUrl } from "@/utils/company"
 
 export function AboutSection() {
   const { t } = useTranslation()
@@ -127,7 +128,8 @@ export function AboutSection() {
               </motion.div>
             </div>
 
-            {/* Office Info */}
+            {/* Office Info (company only) */}
+            {hasCompany(config) && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -138,10 +140,11 @@ export function AboutSection() {
               <div className="flex items-center gap-4 mb-4">
                 <div className="flex-shrink-0 w-14 h-14 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center">
                   <Image
-                    src="/images/logo-beyaz.png"
+                    src={getCompanyLogo(config, 'white')}
                     alt="Logo"
                     width={32}
                     height={32}
+                    unoptimized={isRemoteUrl(getCompanyLogo(config, 'white'))}
                     className="w-8 h-8 object-contain"
                   />
                 </div>
@@ -186,6 +189,7 @@ export function AboutSection() {
                 </p>
               </div>
             </motion.div>
+            )}
 
             {/* CTA Button */}
             <Button
