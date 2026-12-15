@@ -50,11 +50,6 @@ const DEFAULT_CONFIG = {
       "latitude": 40.9936,
       "longitude": 29.0218
     },
-    "personalWorkingHours": {
-      "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "09:00",
-      "closes": "18:00"
-    },
     "officeWorkingHours": {
       "weekdays": {
         "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -71,38 +66,6 @@ const DEFAULT_CONFIG = {
         "opens": "Closed",
         "closes": "Closed"
       }
-    },
-    "offices": {
-      "main": {
-        "name": {
-          "tr": "Ana Ofis",
-          "en": "Main Office"
-        },
-        "title": {
-          "tr": "Berke Palaz Gayrimenkul Danışmanı Ana Ofis",
-          "en": "Berke Palaz Real Estate Agent Main Office"
-        },
-        "address": {
-          "tr": {
-            "street": "Örnek Mahallesi, Emlak Caddesi No:12",
-            "city": "İstanbul",
-            "postalCode": "34710",
-            "country": "Türkiye",
-            "full": "Örnek Mahallesi, Emlak Caddesi No:12, 34710 Kadıköy, İstanbul"
-          },
-          "en": {
-            "street": "Örnek Mahallesi, Emlak Caddesi No:12",
-            "city": "Istanbul",
-            "postalCode": "34710",
-            "country": "Turkey",
-            "full": "Örnek Mahallesi, Emlak Caddesi No:12, 34710 Kadıköy, Istanbul"
-          }
-        },
-        "coordinates": {
-          "latitude": 40.9936,
-          "longitude": 29.0218
-        }
-      }
     }
   },
   "workingHours": {
@@ -118,43 +81,15 @@ const DEFAULT_CONFIG = {
     "linkedinUrl": "https://linkedin.com/in/me",
     "whatsappNumber": "+905551234567"
   },
-  "maps": {
-    "googleMapsUrl": "https://maps.google.com/?q=40.9936,29.0218",
-    "yandexMapsUrl": "https://yandex.com.tr/maps/?ll=29.0218,40.9936&z=15"
-  },
   "business": {
-    "type": "Real Estate",
     "classification": "Real Estate Agency",
-    "priceRange": "",
-    "category": "Property Sales & Rental",
-    "services": ["Residential Sales", "Residential Rentals", "Commercial Properties", "Investment Consulting", "Property Valuation", "Property Management"],
-    "areas": ["İstanbul", "İzmir", "Ankara", "Bursa"],
-    "established": "2015",
-    "licenseNumber": "TR-GAY-2015-001"
+    "category": "Property Sales & Rental"
   },
   "stats": {
     "yearsOfExperience": 10,
     "happyClients": 100
   },
-  "features": {
-    "multiLanguage": true,
-    "darkMode": true,
-    "newsletter": true,
-    "blog": true,
-    "contactForm": true,
-    "propertySearch": true,
-    "virtualTours": false,
-    "mortgageCalculator": true
-  },
-  "analytics": {
-    "googleAnalytics": "",
-    "facebookPixel": "",
-    "hotjar": ""
-  },
   "seo": {
-    "keywords": ["gayrimenkul", "emlak", "ev satışı", "ev kiralama", "İstanbul emlak", "berke palaz", "gayrimenkul danışmanı"],
-    "author": "Berke Palaz",
-    "robots": "index, follow",
     "twitterHandle": "@berkepalaz",
     "googleVerification": "your-google-verification-code"
   },
@@ -289,6 +224,18 @@ export async function saveConfigToDB(config: Record<string, any>): Promise<void>
   } catch (error) {
     console.error('Failed to save config to database:', error);
     throw error;
+  }
+}
+
+/**
+ * If the configs table is empty, persist the full default config first.
+ * Without this, the first partial save would leave a single row and
+ * loadConfigFromDB would stop falling back to DEFAULT_CONFIG.
+ */
+export async function seedDefaultsIfEmpty(): Promise<void> {
+  const count = await prisma.config.count();
+  if (count === 0) {
+    await saveConfigToDB(DEFAULT_CONFIG);
   }
 }
 
