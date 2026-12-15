@@ -29,6 +29,7 @@ import { AddBlogModal } from "./AddBlogModal"
 import { ViewListingModal } from "./ViewListingModal"
 import { ViewBlogModal } from "./ViewBlogModal"
 import { ChangePasswordModal } from "./ChangePasswordModal"
+import { SettingsTab } from "./SettingsTab"
 
 interface AdminPageProps {
   onLogout?: () => void
@@ -677,6 +678,7 @@ export function AdminPage({ onLogout }: AdminPageProps) {
               </div>
             </div>
 
+            <SettingsTab />
           </div>
         )
       default:
@@ -715,7 +717,7 @@ export function AdminPage({ onLogout }: AdminPageProps) {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="lg:w-64"
           >
-            <div className="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-6">
+            <div className="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-6 lg:sticky lg:top-24">
               <nav className="space-y-2">
                 {tabs.map((tab) => {
                   const IconComponent = tab.icon
