@@ -3,6 +3,7 @@
 import { validateLocale } from '@/hooks/locale-utils';
 import { RuntimeConfig } from '@/utils/runtime-config';
 import { SITE_URL } from '@/config';
+import { hasCompany, getCompanyLogo, isRemoteUrl } from '@/utils/company';
 
 // JSON-LD Types
 export type JsonLdType = 'Organization' | 'Organization:RealEstateAgent' | 'LocalBusiness' | 'WebSite' | 'BreadcrumbList';
@@ -127,6 +128,11 @@ export function generateClientJsonLd(
   const countryCode = getCountryCode(validatedLocale, runtimeConfig);
   const allCompanyNames = getAllCompanyNames(runtimeConfig);
   const supportedLanguages = Object.keys(runtimeConfig.company.name);
+  // Logo is a company asset: only emitted when a company is configured
+  const logoPath = getCompanyLogo(runtimeConfig, 'light');
+  const companyLogo = hasCompany(runtimeConfig)
+    ? (isRemoteUrl(logoPath) ? logoPath : `${siteUrl}${logoPath}`)
+    : undefined;
 
   // Simple description fallback for client-side
   const getDescription = (locale: string) => {
@@ -148,7 +154,7 @@ export function generateClientJsonLd(
             { '@value': getDescription(validatedLocale), '@language': validatedLocale }
           ],
           url: siteUrl,
-          logo: `${siteUrl}/images/logo.png`,
+          ...(companyLogo ? { logo: companyLogo } : {}),
           image: `${siteUrl}/images/og-image.jpg`,
           telephone: runtimeConfig.company.phone,
           email: runtimeConfig.company.email,
@@ -201,7 +207,7 @@ export function generateClientJsonLd(
             { '@value': getDescription(validatedLocale), '@language': validatedLocale }
           ],
           url: siteUrl,
-          logo: `${siteUrl}/images/logo.png`,
+          ...(companyLogo ? { logo: companyLogo } : {}),
           image: `${siteUrl}/images/og-image.jpg`,
           telephone: runtimeConfig.company.phone,
           email: runtimeConfig.company.email,

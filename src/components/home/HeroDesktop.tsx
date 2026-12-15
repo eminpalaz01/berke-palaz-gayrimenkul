@@ -4,6 +4,7 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { useRuntimeConfig } from "@/utils/runtime-config"
 import { useParams } from "next/navigation"
+import { hasCompany, getCompanyLogo, isRemoteUrl } from "@/utils/company"
 
 export function HeroDesktop() {
   const { config } = useRuntimeConfig()
@@ -26,12 +27,14 @@ export function HeroDesktop() {
           >
             {/* Logo */}
             <div className="mt-12 mb-8">
+              {hasCompany(config) && (
               <div className="flex items-center gap-3">
                 <Image
-                  src="/images/logo-beyaz.png"
+                  src={getCompanyLogo(config, 'white')}
                   alt={config?.company?.officeName?.[locale] || "Coldwell Banker Eagle"}
                   width={60}
                   height={60}
+                  unoptimized={isRemoteUrl(getCompanyLogo(config, 'white'))}
                   className="object-contain"
                   priority
                 />
@@ -43,6 +46,7 @@ export function HeroDesktop() {
                   </div>
                 </div>
               </div>
+              )}
             </div>
             <motion.div>
               {/* Name */}

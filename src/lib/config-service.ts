@@ -11,6 +11,9 @@ const CONFIG_CACHE_KEY = 'app_config';
  */
 const DEFAULT_CONFIG = {
   "company": {
+    "enabled": true,
+    "logoUrl": "/images/logo.png",
+    "logoWhiteUrl": "/images/logo-beyaz.png",
     "name": {
       "tr": "Berke Palaz Gayrimenkul Danışmanı",
       "en": "Berke Palaz Real Estate Agent"

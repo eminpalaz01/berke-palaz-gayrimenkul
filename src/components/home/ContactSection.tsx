@@ -7,6 +7,7 @@ import { motion } from "framer-motion"
 import { Phone, Mail, MapPin, Clock, User, Building2 } from "lucide-react"
 import { useRuntimeConfig } from "@/utils/runtime-config"
 import { useParams } from "next/navigation"
+import { hasCompany } from "@/utils/company"
 
 export function ContactSection() {
   const { t } = useTranslation()
@@ -42,7 +43,7 @@ export function ContactSection() {
             className="space-y-8"
           >
             {/* Consultant Info */}
-            <div className="border-b border-slate-700 pb-6">
+            <div className={hasCompany(config) ? "border-b border-slate-700 pb-6" : ""}>
               <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                 <User className="h-5 w-5 text-blue-400" />
                 Danışman Bilgileri
@@ -70,7 +71,8 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Office Info */}
+            {/* Office Info (company only) */}
+            {hasCompany(config) && (
             <div>
               <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                 <Building2 className="h-5 w-5 text-blue-400" />
@@ -135,6 +137,7 @@ export function ContactSection() {
                 </div>
               </div>
             </div>
+            )}
           </motion.div>
 
           {/* Contact Form */}
